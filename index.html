@@ -21,7 +21,7 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        z-index: 9999;
+        z-index: 2147483647;
         transition: opacity 0.6s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.6s;
       }
 
@@ -333,10 +333,45 @@
 
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
-    <script 
-      src="https://app.nexassist.inexarum.in/nexassist.js" 
-      data-api-key="na_c5250962985402a7cd037efcc43b10f5"
-      data-api-url="https://api.inexarum.in/nexassist/chat">
+    <script>
+      (function () {
+        let nexAssistLoaded = false;
+
+        function loadNexAssist() {
+          if (nexAssistLoaded) return;
+          nexAssistLoaded = true;
+          const script = document.createElement("script");
+          script.src = "https://app.nexassist.inexarum.in/nexassist.js";
+          script.setAttribute("data-api-key", "na_c5250962985402a7cd037efcc43b10f5");
+          script.setAttribute("data-api-url", "https://api.inexarum.in/nexassist/chat");
+          document.body.appendChild(script);
+        }
+
+        const preloader = document.getElementById("preloader");
+        if (!preloader || preloader.classList.contains("fade-out")) {
+          loadNexAssist();
+          return;
+        }
+
+        function onFadeOutStart() {
+          const onTransitionEnd = (event) => {
+            if (event.propertyName === "opacity") {
+              preloader.removeEventListener("transitionend", onTransitionEnd);
+              loadNexAssist();
+            }
+          };
+          preloader.addEventListener("transitionend", onTransitionEnd);
+          setTimeout(loadNexAssist, 650);
+        }
+
+        const observer = new MutationObserver(() => {
+          if (preloader.classList.contains("fade-out")) {
+            observer.disconnect();
+            onFadeOutStart();
+          }
+        });
+        observer.observe(preloader, { attributes: true, attributeFilter: ["class"] });
+      })();
     </script>
   </body>
 </html>

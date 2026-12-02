@@ -4,7 +4,6 @@ import Lenis from "lenis";
 import { AnimatePresence, motion } from "framer-motion";
 import Navbar from "./components/Navbar";
 import ScrollToTop from "./components/ScrollToTop";
-import WhatsAppWidget from "./components/WhatsAppWidget";
 
 const Home = lazy(() => import("./pages/Home"));
 const AllCaseStudies = lazy(() => import("./pages/AllCaseStudies"));
@@ -79,9 +78,6 @@ function App() {
       <Suspense fallback={null}>
         <Footer />
       </Suspense>
-
-      {/* Floating WhatsApp Widget */}
-      <WhatsAppWidget />
     </div>
   );
 }
